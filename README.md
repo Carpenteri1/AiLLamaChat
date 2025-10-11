@@ -1,4 +1,4 @@
-# ChatGDP-in-terminal
+# AiLLamaChat
 
 Should be able to do commands in linux 
 it doesnt have to be chatgdp LLMM, can be something else.

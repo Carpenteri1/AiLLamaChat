@@ -3,7 +3,7 @@
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <TargetFramework>net8.0</TargetFramework>
-        <RootNamespace>ChatGDP_In_Terminal</RootNamespace>
+        <RootNamespace>AiLLamaChat</RootNamespace>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
@@ -11,6 +11,7 @@
     <ItemGroup>
       <PackageReference Include="LLamaSharp" Version="0.25.0" />
       <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.25.0" />
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.9" />
     </ItemGroup>
 
 </Project>

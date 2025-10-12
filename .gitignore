@@ -2,4 +2,5 @@ bin
 .DS_Store
 .idea/
 obj/
+AiLLamaChat.sln.DotSettings.user
 ModelFile/*.gguf

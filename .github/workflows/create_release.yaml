@@ -34,14 +34,14 @@ jobs:
         dotnet publish -r linux-arm64 -c Release --self-contained -p:PublishSingleFile=true
     - name: Copy wwwroot and remove unnecessary files
       run: |
-            cp -r bin/Release/net8.0/win-x64/publish/wwwroot /home/runner/work/AiLLamaChat/bin/Release/net8.0/win-x64/
-            cp -r bin/Release/net8.0/linux-x64/publish/wwwroot /home/runner/work/AiLLamaChat/bin/Release/net8.0/linux-x64/
-            cp -r bin/Release/net8.0/linux-arm/publish/wwwroot /home/runner/work/AiLLamaChat/bin/Release/net8.0/linux-arm/
-            cp -r bin/Release/net8.0/linux-arm64/publish/wwwroot /home/runner/work/AiLLamaChat/bin/Release/net8.0/linux-arm64/
-            rm -fr /home/runner/work/AiLLamaChat/bin/Release/net8.0/win-x64/publish
-            rm -fr /home/runner/work/AiLLamaChat/bin/Release/net8.0/linux-x64/publish
-            rm -fr /home/runner/work/AiLLamaChat/bin/Release/net8.0/linux-arm/publish
-            rm -fr /home/runner/work/AiLLamaChat/bin/Release/net8.0/linux-arm64/publish
+            cp -r bin/Release/net8.0/win-x64/publish/wwwroot /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/win-x64/
+            cp -r bin/Release/net8.0/linux-x64/publish/wwwroot /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/linux-x64/
+            cp -r bin/Release/net8.0/linux-arm/publish/wwwroot /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/linux-arm/
+            cp -r bin/Release/net8.0/linux-arm64/publish/wwwroot /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/linux-arm64/
+            rm -fr /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/win-x64/publish
+            rm -fr /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/linux-x64/publish
+            rm -fr /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/linux-arm/publish
+            rm -fr /home/runner/work/AiLLamaChat/AiLLamaChat/bin/Release/net8.0/linux-arm64/publish
    
     - name: Install zip tool
       run: | 
@@ -80,10 +80,10 @@ jobs:
       uses: softprops/action-gh-release@v1
       with:
         files: | 
-          /home/runner/work/AiLLamaChat/${{ env.ZIP_WINDOWS_NAME }}
-          /home/runner/work/AiLLamaChat/${{ env.ZIP_Linux_NAME }}
-          /home/runner/work/AiLLamaChat/${{ env.ZIP_Linux_arm_NAME }}
-          /home/runner/work/AiLLamaChat/${{ env.ZIP_Linux_arm64_NAME }}
+          /home/runner/work/AiLLamaChat/AiLLamaChat/${{ env.ZIP_WINDOWS_NAME }}
+          /home/runner/work/AiLLamaChat/AiLLamaChat/${{ env.ZIP_Linux_NAME }}
+          /home/runner/work/AiLLamaChat/AiLLamaChat/${{ env.ZIP_Linux_arm_NAME }}
+          /home/runner/work/AiLLamaChat/AiLLamaChat/${{ env.ZIP_Linux_arm64_NAME }}
         # Upload the tarball as a release asset
         
         tag_name: ${{ env.TAG_VERSION }}

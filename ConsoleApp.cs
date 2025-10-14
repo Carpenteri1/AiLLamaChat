@@ -1,4 +1,5 @@
 using AiLLamaChat.Constants;
+using AiLLamaChat.Enum;
 using AiLLamaChat.Services;
 using LLama;
 using LLama.Common;
@@ -6,51 +7,78 @@ using LLama.Sampling;
 
 namespace AiLLamaChat;
 
-public class ConsoleApp(IFileServices files)
+public class ConsoleApp(IFileServices files, IConsoleMessageServices consoleMessageServices)
 {
-    public async void RunApp()
+    public async Task RunApp()
+    {
+        var setup = SetupSession();
+        if (setup == null) return;
+
+        var (session, context, model) = setup.Value;
+
+        try
+        {
+            await SessionStart(session);
+        }
+        finally
+        {
+            context.Dispose();
+            model.Dispose();
+        }
+    }
+
+    private async Task SessionStart(ChatSession session)
+    {
+        InferenceParams inferenceParams = new InferenceParams
+        {
+            MaxTokens = 5000,
+            AntiPrompts = new List<string> { "User" },
+            SamplingPipeline = new DefaultSamplingPipeline()
+        };
+        consoleMessageServices.Output(StringsCollection.ChatStartMessage);
+        consoleMessageServices.InputLine();
+        try
+        {
+            while (consoleMessageServices.Input.ToLower() != StringsCollection.ExitCommand)
+            {
+                await foreach ( 
+                               var text
+                               in session.ChatAsync(
+                                   new ChatHistory.Message(AuthorRole.User, consoleMessageServices.Input),
+                                   inferenceParams))
+                {
+                    consoleMessageServices.Output(text);
+                }
+                consoleMessageServices.InputLine();
+            }
+        }
+        catch (Exception e)
+        {
+            consoleMessageServices.Output(e.Message);
+        }
+    }
+    private (ChatSession session, LLamaContext context, LLamaWeights model)? SetupSession()
     {
         string modelPath = files.GetModelFile().FullName;
-        if (modelPath == null)
+        if (string.IsNullOrEmpty(modelPath))
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine(StringsCollection.ModelNotFound);
-            return;
+            consoleMessageServices.Output(StringsCollection.ModelNotFound);
+            return null;
         }
-            
+
         var parameters = new ModelParams(modelPath)
         {
             ContextSize = 1080
         };
-        using var model = LLamaWeights.LoadFromFile(parameters);
-        using var context = model.CreateContext(parameters);
+
+        var model = LLamaWeights.LoadFromFile(parameters); 
+        var context = model.CreateContext(parameters);
         var executor = new InteractiveExecutor(context);
 
         var chatHistory = new ChatHistory();
         chatHistory.AddMessage(AuthorRole.System, StringsCollection.AiInstructions);
-        ChatSession session = new(executor, chatHistory);
 
-        InferenceParams inferenceParams = new InferenceParams()
-        {
-            MaxTokens = 5000,
-            AntiPrompts = new List<string> { "User:" },
-            SamplingPipeline = new DefaultSamplingPipeline()
-        };
-
-        Console.ForegroundColor = ConsoleColor.DarkMagenta;
-        Console.Write(StringsCollection.ChatStartMessage);
-        Console.ForegroundColor = ConsoleColor.Green;
-        string userInput = Console.ReadLine() ?? "";
-        while (userInput != "exit")
-        {
-            await foreach (var text in session.ChatAsync(
-                               new ChatHistory.Message(AuthorRole.User, userInput), inferenceParams))
-            {
-                Console.ForegroundColor = ConsoleColor.DarkCyan;
-                Console.Write(text);
-            }
-            Console.ForegroundColor = ConsoleColor.Green;
-            userInput = Console.ReadLine() ?? "";
-        }
+        var session = new ChatSession(executor, chatHistory);
+        return (session, context, model);
     }
 }

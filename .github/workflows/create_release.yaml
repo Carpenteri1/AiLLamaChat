@@ -50,28 +50,28 @@ jobs:
     - name: Package Windows build into ZIP
       run: |
           echo "TAG_VERSION=${{ env.TAG_VERSION }}"
-          ZIP_WINDOWS_NAME="Gridly-Windows-$TAG_VERSION.zip"
+          ZIP_WINDOWS_NAME="AiLLamaChat-Windows-$TAG_VERSION.zip"
           cd bin/Release/net8.0/
           zip -r /home/runner/work/AiLLamaChat/$ZIP_WINDOWS_NAME win-x64
           echo "ZIP_WINDOWS_NAME=$ZIP_WINDOWS_NAME" >> $GITHUB_ENV
     - name: Package Linux build into ZIP
       run: |
           echo "TAG_VERSION=${{ env.TAG_VERSION }}"
-          ZIP_Linux_NAME="Gridly-Linux-$TAG_VERSION.zip"
+          ZIP_Linux_NAME="AiLLamaChat-Linux-$TAG_VERSION.zip"
           cd bin/Release/net8.0/
           zip -r /home/runner/work/AiLLamaChat/$ZIP_Linux_NAME linux-x64
           echo "ZIP_Linux_NAME=$ZIP_Linux_NAME" >> $GITHUB_ENV
     - name: Package Linux arm build into ZIP
       run: |
           echo "TAG_VERSION=${{ env.TAG_VERSION }}"
-          ZIP_Linux_arm_NAME="Gridly-Linux-arm-$TAG_VERSION.zip"
+          ZIP_Linux_arm_NAME="AiLLamaChat-Linux-arm-$TAG_VERSION.zip"
           cd bin/Release/net8.0/
           zip -r /home/runner/work/AiLLamaChat/$ZIP_Linux_arm_NAME linux-arm
           echo "ZIP_Linux_arm_NAME=$ZIP_Linux_arm_NAME" >> $GITHUB_ENV
     - name: Package Linux arm x64 build into ZIP
       run: |
           echo "TAG_VERSION=${{ env.TAG_VERSION }}"
-          ZIP_Linux_arm64_NAME="Gridly-Linux-arm64-$TAG_VERSION.zip"
+          ZIP_Linux_arm64_NAME="AiLLamaChat-Linux-arm64-$TAG_VERSION.zip"
           cd bin/Release/net8.0/
           zip -r /home/runner/work/AiLLamaChat/$ZIP_Linux_arm64_NAME linux-arm64
           echo "ZIP_Linux_arm64_NAME=$ZIP_Linux_arm64_NAME" >> $GITHUB_ENV

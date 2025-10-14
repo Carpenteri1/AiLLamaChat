@@ -9,7 +9,7 @@ public class StringsCollection
     public static readonly string ModelNotFound = "Model not found.";
     
     public static readonly string GgufFileExtension = ".gguf";
-    public static readonly string ModelFileFolderPath = "../../../ModelFile/";
+    public static readonly string ModelFileFolder = "ModelFile";
     public static readonly string ExitCommand = "exit";
     public static readonly string UserAlias = "User";
 }

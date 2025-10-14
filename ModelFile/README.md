@@ -7,4 +7,4 @@
 
 
 ### TODO
-- Might add a defualt modalfile in future.
+- Might add a default modalfile in future.

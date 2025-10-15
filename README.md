@@ -6,7 +6,7 @@
 
 ### About
 AiLlamaChat is a self-contained dotnet appliction running on the LlamaSharp library.
-AiLlamaChat is fully local so it wont go online like other LMMS. 
+AiLlamaChat is fully local so it wont go online like other LLMM. 
 You have to get a modelfile in order to make AiLlamaChat to work.
 
 ### Why AiLlamaChat

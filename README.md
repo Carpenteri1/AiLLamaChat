@@ -5,7 +5,7 @@
 [![Create new release for project](https://github.com/Carpenteri1/AiLLamaChat/actions/workflows/create_release.yaml/badge.svg)](https://github.com/Carpenteri1/AiLLamaChat/actions/workflows/create_release.yaml)
 
 ### About
-AiLlamaChat is a self-contained dotnet appliction running on the LlamaSharp library.
+AiLlamaChat is a self-contained dotnet application running on the LlamaSharp library.
 AiLlamaChat is fully local so it wont go online like other LLMM. 
 You have to get a modelfile in order to make AiLlamaChat to work.
 

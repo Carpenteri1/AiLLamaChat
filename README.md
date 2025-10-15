@@ -15,9 +15,6 @@ So depedning on the file you use, the ai will behave differently.
 
 ### Goal
 Its to get a working local Ai running as a services on your windows or linux machine.
-And as other projects, I wanted to learn to build my "own" software for this.
-There are other options of course.
-
 
 ### Technologies Used
  ![Net](https://img.shields.io/badge/Net-ac99ea?style=for-the-badge&logo=dotnet&logoColor=white)
